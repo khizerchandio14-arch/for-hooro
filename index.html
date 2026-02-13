@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Hooro</title>
+    <style>
+        body {
+            background-color: #fff0f3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .container {
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2.5rem;
+            border-radius: 40px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            border: 4px solid #ffb6c1;
+            max-width: 450px;
+            margin: 20px;
+            transition: all 0.5s ease;
+        }
+
+        h1 { color: #ff4d6d; font-size: 2rem; margin-bottom: 20px; }
+        
+        .gif-container img {
+            width: 180px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            font-weight: bold;
+        }
+
+        #yesBtn { 
+            background-color: #ff4d6d; 
+            color: white; 
+            box-shadow: 0 4px 10px rgba(255, 77, 109, 0.3); 
+        }
+
+        #noBtn { 
+            background-color: #adb5bd; 
+            color: white; 
+        }
+
+        /* Celebration Screen */
+        #celebration {
+            display: none;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        .love-letter {
+            text-align: left;
+            line-height: 1.6;
+            color: #555;
+            font-style: italic;
+            background: #fffafa;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #ff4d6d;
+            margin-top: 20px;
+            font-size: 1.1rem;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .heart {
+            position: absolute;
+            color: #ffb6c1;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        audio {
+            margin-top: 15px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <div id="contentSection">
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ3eHpkZzR3eGZ3eHpkZzR3eGZ3eHpkZzR3eGZ3eHAmZXA9djFfaW50ZXJuYWxfZ2lmX2J5X2lkJmN0PXM/m8fXvP_D3W1I60-D-I/giphy.gif" alt="Cute Bear">
+            </div>
+            <h1>Will you be my Valentine, Hooro?</h1>
+            <div class="buttons">
+                <button id="yesBtn" onclick="celebrate()">YES</button>
+                <button id="noBtn" onmouseover="growYes()" onclick="growYes()">No?</button>
+            </div>
+        </div>
+
+        <div id="celebration">
+            <h1 style="font-size: 2.5rem;">I Knew It! ❤️</h1>
+            <div class="love-letter">
+                To my dearest Hooro,<br><br>
+                You are the <b>love of my life</b>. You’ve changed me into a better person, and I can’t spend a single day without thinking about you. 
+                <br><br>
+                I pray that everything gets better between our families soon. My biggest wish is that one day, I can finally bring you to my home and start our life together forever. 🏡✨
+                <br><br>
+                I love you more than words can say!
+            </div>
+            <p style="font-size: 3rem; margin-top: 20px;">🌹💍✨</p>
+            
+            <audio controls autoplay loop>
+                <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+    </div>
+
+    <script>
+        let scale = 1;
+        const noPhrases = ["Are you sure?", "Really??", "Hooro pls 🥺", "Don't do this!", "Think again!", "You're breaking my heart!"];
+        let phraseIndex = 0;
+
+        function growYes() {
+            // Make the Yes button bigger
+            scale += 0.5;
+            document.getElementById('yesBtn').style.transform = `scale(${scale})`;
+            
+            // Change the No button text
+            const noBtn = document.getElementById('noBtn');
+            noBtn.innerText = noPhrases[phraseIndex];
+            phraseIndex = (phraseIndex + 1) % noPhrases.length;
+            
+            // Make the No button move slightly away
+            noBtn.style.transform = `translate(${Math.random() * 50 - 25}px, ${Math.random() * 50 - 25}px)`;
+        }
+
+        function celebrate() {
+            // Hide the question and show your message
+            document.getElementById('contentSection').style.display = 'none';
+            document.getElementById('celebration').style.display = 'block';
+            document.getElementById('mainCard').style.maxWidth = '600px';
+            
+            // Create a heart explosion
+            for(let i=0; i<50; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+            setInterval(createHeart, 200);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = ['❤️', '💖', '💝', '✨', '🌸'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-5vh';
+            heart.style.animationDuration = Math.random() * 2 + 2 + 's';
+            heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+
+        // Falling hearts in the background from the start
+        setInterval(createHeart, 600);
+    </script>
+</body>
+</html>
